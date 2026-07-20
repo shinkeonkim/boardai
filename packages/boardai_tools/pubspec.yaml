@@ -1,0 +1,16 @@
+name: boardai_tools
+description: Developer tools - CLI runners, simulators, replay player.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  args: ^2.5.0
+  boardai_contracts: any
+  meta: ^1.15.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

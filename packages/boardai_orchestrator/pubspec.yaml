@@ -1,0 +1,15 @@
+name: boardai_orchestrator
+description: Session orchestrator - drives turn flow, reconciles perception with rules, invokes AI.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  boardai_contracts: any
+  meta: ^1.15.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
