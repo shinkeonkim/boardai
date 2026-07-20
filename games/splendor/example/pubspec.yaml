@@ -1,0 +1,26 @@
+name: splendor_demo
+description: Splendor game-scoped demo harness - Perception / Decision / Interaction modes.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  boardai_ai: any
+  boardai_contracts: any
+  boardai_perception: any
+  camera: ^0.11.0
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  splendor: any
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
