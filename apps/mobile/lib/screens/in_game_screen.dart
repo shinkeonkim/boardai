@@ -35,8 +35,9 @@ class _InGameScreenState extends State<InGameScreen> {
 
   Future<void> _maybeAdvanceAi() async {
     final hint = widget.coordinator.pendingHint;
-    if (hint == null || hint.drive != SeatDrive.ai || hint.awaitingAiAck)
+    if (hint == null || hint.drive != SeatDrive.ai || hint.awaitingAiAck) {
       return;
+    }
     await widget.coordinator.advanceAi();
   }
 
@@ -108,8 +109,9 @@ class _TurnPanel extends StatelessWidget {
       return _TerminalPanel(winners: result.winners, scores: result.scores);
     }
     if (hint == null) return const SizedBox.shrink();
-    if (hint!.drive == SeatDrive.ai)
+    if (hint!.drive == SeatDrive.ai) {
       return _AiTurnPanel(coord: coord, hint: hint!);
+    }
     return _HumanTurnPanel(coord: coord);
   }
 }
