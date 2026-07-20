@@ -1,0 +1,71 @@
+name: boardai
+
+repository: https://github.com/shinkeonkim/boardai
+
+packages:
+  - packages/**
+  - apps/**
+  - games/**
+  - games/*/example
+
+ide:
+  intellij: false
+
+command:
+  version:
+    linkToCommits: true
+    workspaceChangelog: true
+  bootstrap:
+    runPubGetInParallel: true
+    environment:
+      sdk: ">=3.6.0 <4.0.0"
+      flutter: ">=3.24.0"
+
+scripts:
+  analyze:
+    description: Run dart analyze / flutter analyze across every package.
+    exec: dart analyze --fatal-infos
+
+  format:
+    description: Check that every dart file is properly formatted.
+    exec: dart format --set-exit-if-changed .
+
+  format:fix:
+    description: Apply dart format across every package.
+    exec: dart format .
+
+  test:dart:
+    description: Run dart test for every pure Dart package that has a test/ directory.
+    exec: dart test
+    packageFilters:
+      flutter: false
+      dirExists: test
+
+  test:flutter:
+    description: Run flutter test for every Flutter package/app that has tests.
+    exec: flutter test
+    packageFilters:
+      flutter: true
+      dirExists: test
+
+  test:
+    description: Run every test suite (dart + flutter).
+    steps:
+      - melos run test:dart
+      - melos run test:flutter
+
+  demo:splendor:
+    description: Launch the Splendor demo harness (Perception/Decision/Interaction).
+    run: flutter run
+    exec:
+      workingDirectory: games/splendor/example
+
+  clean:all:
+    description: Clean build outputs across every Flutter package.
+    exec: flutter clean
+    packageFilters:
+      flutter: true
+
+  outdated:
+    description: Report outdated pub dependencies across every package.
+    exec: dart pub outdated

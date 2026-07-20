@@ -1,0 +1,11 @@
+Copyright (c) 2026 BoardAI contributors
+
+The final open-source license for BoardAI is not yet decided (see
+docs/10-development.md#12-라이선스와-서명, decision DD-001).
+
+Until a decision is made and this placeholder is replaced, the source
+tree is shared for review and development purposes only. Redistribution,
+publication, or commercial use is not granted.
+
+Once resolved, this file will be replaced with the chosen SPDX-tagged
+license (candidates: MIT, Apache-2.0).

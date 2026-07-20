@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.dart text eol=lf diff=dart
+*.py   text eol=lf diff=python
+*.md   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.tflite binary
+*.onnx binary
+*.pth binary
+*.bin binary
