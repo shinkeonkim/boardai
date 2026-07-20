@@ -1,9 +1,9 @@
 import 'package:boardai_contracts/boardai_contracts.dart';
-import 'package:boardai_persistence/boardai_persistence.dart';
 import 'package:flutter/material.dart';
 import 'package:splendor/splendor.dart';
 
 import 'game/session_coordinator.dart';
+import 'persistence/session_store_bootstrap.dart';
 import 'screens/in_game_screen.dart';
 import 'screens/setup_screen.dart';
 
@@ -14,8 +14,7 @@ Future<void> main() async {
   for (final plugin in registry.list()) {
     await plugin.ensureLoaded();
   }
-  final db = await openNativeSessionDatabase();
-  final store = DriftSessionStore(db);
+  final store = await createSessionStore();
   runApp(BoardAiApp(registry: registry, store: store));
 }
 
