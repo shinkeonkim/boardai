@@ -1,0 +1,20 @@
+name: boardai_perception
+description: Shared perception pipeline - camera ingest, detect/recognize/track/compose scaffolding.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  boardai_contracts: any
+  camera: ^0.11.0
+  flutter:
+    sdk: flutter
+  meta: ^1.15.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
