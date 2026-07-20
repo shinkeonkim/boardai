@@ -1,0 +1,38 @@
+name: spikes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "spikes/**"
+  pull_request:
+    paths:
+      - "spikes/**"
+
+jobs:
+  splendor-card-vision:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spikes/splendor_card_vision
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.9.x"
+
+      - name: Setup python
+        run: uv python install 3.11
+
+      - name: Sync
+        run: uv sync
+
+      - name: Lint
+        run: uv run ruff check src tests
+
+      - name: Type check
+        run: uv run mypy src
+
+      - name: Test
+        run: uv run pytest -q
