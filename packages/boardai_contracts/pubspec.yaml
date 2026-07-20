@@ -1,0 +1,14 @@
+name: boardai_contracts
+description: Core contracts (interfaces and value objects) shared across BoardAI packages.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  meta: ^1.15.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
