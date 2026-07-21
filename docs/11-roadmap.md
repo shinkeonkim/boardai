@@ -42,14 +42,14 @@ M1    Core Skeleton (Splendor 기준, 카메라 없이)
 M2    Vision Alpha
       ├── M2.1 캘리브레이션 UX + Camera Ingest
       ├── M2.2 Detect(YOLO 소형) 온-디바이스
-      ├── M2.3 Recognize (M0.5 결과 통합) + Track
+      ├── M2.3 Recognize (M0.5 결과 통합) + Track ✅ 초기 heuristic (색상 + 사각형) 도입
       ├── M2.4 Compose + Reconcile 통합
       └── M2.5 통합형(T2) 실기기 e2e 완주 성공
 
 M3    Multi-device Beta
-      ├── M3.1 프로토콜 계약 정의
-      ├── M3.2 mDNS + QR 페어링
-      ├── M3.3 WebSocket + TLS 스트리밍
+      ├── M3.1 프로토콜 계약 정의 ✅ PairingPayload + Handshake + BridgeServer/Client
+      ├── M3.2 mDNS + QR 페어링 — ServiceDiscovery contract 완료, 실제 mDNS 구현 대기
+      ├── M3.3 WebSocket + TLS 스트리밍 ✅ shelf_web_socket 기반 handshake, TLS 는 다음 단계
       └── M3.4 재연결/상태 유지
 
 M4    Public Alpha

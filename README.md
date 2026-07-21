@@ -40,10 +40,41 @@ melos run format                   # 전체 dart format 검사
 melos run test                     # 전체 테스트 (dart + flutter)
 melos run demo:splendor            # 스플랜더 데모 하네스 실행
 
+# 앱 실행 (macOS 에서 Chrome 으로 즉시 확인 가능)
+cd apps/mobile
+flutter run -d chrome              # 브라우저에서 실행 (in-memory 세션)
+flutter build web --release        # build/web/ 에 정적 산출물 생성
+
+# 카드/토큰/귀족 인식 실험 (Python)
 cd spikes/splendor_card_vision
 uv run scv assets probe            # 참고 이미지 유무 확인
-uv run scv assets preview          # 참고 이미지 시각 확인 (matplotlib)
+uv run scv perceive summary        # 감지된 컴포넌트 (card/noble/token) 개수 요약
+uv run scv perceive annotate       # experiments/annotations/ 에 오버레이 이미지 저장
 uv run pytest -q                   # 스파이크 테스트
+```
+
+## 앱 실행 안내
+
+**Chrome (즉시 실행 가능)**:
+```bash
+cd apps/mobile
+flutter run -d chrome
+```
+
+**macOS 데스크톱**: Xcode 정식 설치 필요 (`sudo xcode-select --install` 후 App Store 에서 Xcode 설치)
+```bash
+flutter build macos --release
+open build/macos/Build/Products/Release/boardai_mobile.app
+```
+
+**Android**: Android Studio 및 SDK 설치 후
+```bash
+flutter build apk --release
+```
+
+**iOS**: Xcode + CocoaPods 설치 후 실기기 연결
+```bash
+flutter build ios --release
 ```
 
 ## 지금 어디까지 왔나
