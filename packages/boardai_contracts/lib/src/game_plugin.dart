@@ -36,7 +36,8 @@ class GameRegistry {
   final Map<String, GamePlugin<GameState, Move>> _plugins =
       <String, GamePlugin<GameState, Move>>{};
 
-  void register(GamePlugin<GameState, Move> plugin) {
+  Future<void> register(GamePlugin<GameState, Move> plugin) async {
+    await plugin.ensureLoaded();
     _plugins[plugin.manifest.id] = plugin;
   }
 

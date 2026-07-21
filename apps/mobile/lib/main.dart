@@ -10,10 +10,7 @@ import 'screens/setup_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final registry = GameRegistry();
-  registry.register(SplendorPlugin());
-  for (final plugin in registry.list()) {
-    await plugin.ensureLoaded();
-  }
+  await registry.register(SplendorPlugin());
   final store = await createSessionStore();
   runApp(BoardAiApp(registry: registry, store: store));
 }

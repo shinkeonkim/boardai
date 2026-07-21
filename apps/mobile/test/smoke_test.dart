@@ -28,7 +28,8 @@ class _FakePlugin implements GamePlugin<GameState, Move> {
 
 void main() {
   testWidgets('Home screen lists registered games', (tester) async {
-    final registry = GameRegistry()..register(_FakePlugin());
+    final registry = GameRegistry();
+    await registry.register(_FakePlugin());
     final store = InMemorySessionStore();
 
     await tester.pumpWidget(BoardAiApp(registry: registry, store: store));
